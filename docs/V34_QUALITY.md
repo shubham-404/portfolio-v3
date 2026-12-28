@@ -2,7 +2,7 @@
 
 ## Creative changes
 
-The original V3.3 *visual direction* is reconstructed from prior screenshots, not recreated pixel-perfectly: oversized SHUBH letterforms, illustrated transparent portrait, dark material with neon lime cutaway and cherry punctuations.
+The original V3.3 _visual direction_ is reconstructed from prior screenshots, not recreated pixel-perfectly: oversized SHUBH letterforms, illustrated transparent portrait, dark material with neon lime cutaway and cherry punctuations.
 
 The previous homepage had too many minor labels and auxiliary actions. This iteration keeps the essential routes and a small content hierarchy: strong identity, four featured products, one personal note and a direct way to connect. Additional products live behind an intentional index toggle.
 

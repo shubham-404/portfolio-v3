@@ -17,27 +17,11 @@
   "bio": "I’m finishing my computer science degree at the National Institute of Engineering. At Anveshan, our student research club, I’ve helped organize hackathons, bootcamps and talks.",
   "intro": "Call me Shubh. I’m a final-year student in Mysuru. Between classes, I make things for the web and help put on events around campus.",
   "description": "Meet Shubh, a final-year student in Mysuru. A few things he’s built, a note from campus, and a way to say hello.",
-  "tools": [
-    "Next.js",
-    "FastAPI",
-    "Python",
-    "React",
-    "MongoDB",
-    "Linux"
-  ],
+  "tools": ["Next.js", "FastAPI", "Python", "React", "MongoDB", "Linux"],
   "nav": [
-    [
-      "Work",
-      "#work"
-    ],
-    [
-      "About",
-      "#about"
-    ],
-    [
-      "Contact",
-      "#contact"
-    ]
+    ["Work", "#work"],
+    ["About", "#about"],
+    ["Contact", "#contact"]
   ],
   "contact": {
     "title": "What would you",
@@ -50,11 +34,7 @@
     "small": "/images/avatar-small.webp",
     "smallWidth": 768
   },
-  "noteProjects": [
-    4,
-    1,
-    2
-  ],
+  "noteProjects": [4, 1, 2],
   "timeLabel": "IST",
   "clockLocale": "en-GB",
   "favicon": "/images/favicon.jpg",

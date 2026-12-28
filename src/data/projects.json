@@ -6,19 +6,10 @@
     "image": "/images/knowledgepulse-light.png",
     "url": "https://knowledgepulseai.vercel.app/",
     "github": "https://github.com/shubham-404/knowledge-pulse/",
-    "techStack": [
-      "Next.js",
-      "FastAPI",
-      "RAG",
-      "ChromaDB",
-      "MongoDB"
-    ],
+    "techStack": ["Next.js", "FastAPI", "RAG", "ChromaDB", "MongoDB"],
     "category": "AI systems",
     "summary": "Search across a team’s documents, see the source behind each answer, and spot questions the documents miss.",
-    "dimensions": [
-      1279,
-      691
-    ],
+    "dimensions": [1279, 691],
     "decision": {
       "question": "Whose documents can search see?",
       "answer": "I scoped retrieval to the organization making the request. Filtering by tenant before returning evidence keeps each team’s answers grounded in its own documents."
@@ -52,18 +43,10 @@
     "url": "https://utsav-ems.web.app/",
     "urlMessage": "",
     "github": "https://github.com/Team-D1-NIE-CSE/Utsava-nie-v1",
-    "techStack": [
-      "ReactJS",
-      "Firebase",
-      "TailwindCSS",
-      "RBAC"
-    ],
+    "techStack": ["ReactJS", "Firebase", "TailwindCSS", "RBAC"],
     "category": "Full stack",
     "summary": "Find a campus event, grab a place, and let the organizers keep track of who’s coming.",
-    "dimensions": [
-      1344,
-      756
-    ],
+    "dimensions": [1344, 756],
     "decision": {
       "question": "Two students, one last seat.",
       "answer": "I used an atomic Firebase update for registration so simultaneous sign-ups can’t both claim the same remaining place."
@@ -106,10 +89,7 @@
     ],
     "category": "AI systems",
     "summary": "An explainable stroke-risk research project with separate workflows for patients and clinicians.",
-    "dimensions": [
-      1366,
-      674
-    ],
+    "dimensions": [1366, 674],
     "decision": {
       "question": "Who can see a patient’s result?",
       "answer": "I used a single login with separate patient and doctor records. The access relationship determines which patient records a doctor can open."
@@ -142,17 +122,10 @@
     "image": "/images/khatabook.jpg",
     "url": "",
     "github": "https://github.com/Shubham-404/Valut-Book",
-    "techStack": [
-      "ExpressJS",
-      "MongoDB",
-      "JWT"
-    ],
+    "techStack": ["ExpressJS", "MongoDB", "JWT"],
     "category": "Full stack",
     "summary": "A digital ledger with passcode-protected records and three layers of data validation.",
-    "dimensions": [
-      1307,
-      675
-    ],
+    "dimensions": [1307, 675],
     "imageAlt": "Vault Book interface",
     "paperColor": "#decfe3"
   },
@@ -163,10 +136,7 @@
     "image": null,
     "url": "https://www.npmjs.com/package/inbuilt-js",
     "github": "https://github.com/Shubham-404/inbuilt-js/",
-    "techStack": [
-      "NodeJS",
-      "NPM"
-    ],
+    "techStack": ["NodeJS", "NPM"],
     "category": "Developer tools",
     "summary": "A small Node.js shortcut I published to npm. It saves me typing the same imports.",
     "paperColor": "#cee0bb"
@@ -178,18 +148,10 @@
     "image": "/images/portfolio_ss.webp",
     "url": "",
     "github": "",
-    "techStack": [
-      "Next.js",
-      "GSAP",
-      "Custom UI",
-      "Reactbits"
-    ],
+    "techStack": ["Next.js", "GSAP", "Custom UI", "Reactbits"],
     "category": "Full stack",
     "summary": "An older version of this little corner of the web, with a different take on motion and layout.",
-    "dimensions": [
-      1307,
-      576
-    ],
+    "dimensions": [1307, 576],
     "imageAlt": "Portfolio archive interface",
     "paperColor": "#d5d9ca"
   }

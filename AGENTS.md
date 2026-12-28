@@ -3,6 +3,7 @@
 **START HERE.** V3.5 changes directly modify the recovered V3.4 source tree. V3.4 is a reconstruction, not the missing V3.3 original; preserve the historical limitation. Read `status.md`, `docs/V35_CHANGES.md`, and `RESUME.md` before editing.
 
 ## Current architecture
+
 - `src/lib/site.mjs`: JSON-driven SSR for home and 10 case routes, shared by Next and preview.
 - `public/interaction.js`: progressive enhancement, passive scroll/rAF/observers, fixed menu, hero seam, skills surprise, optional music, curtains, route covers.
 - `public/site.css` **equals** `src/app/globals.css`: keep them synchronized.
@@ -11,6 +12,7 @@
 - `public/og-image.png`, `favicon.ico`, `llms.txt`, `llm.txt`, `manifest.webmanifest`: social/search assets.
 
 ## Design invariants
+
 - One fixed button for menu open/close, always above hero under-layer.
 - Hero uses `hero-stage` sticky handoff; never fade/transform the entire hero on scroll.
 - Work threshold sticks while **all** ten project tiles scroll over it; preserve JSON data order and accessible links.
@@ -20,6 +22,7 @@
 - Set and verify canonical origin before launch. Do not claim search engine indexability guarantees.
 
 ## Test truth
+
 - 8 Node tests passed, 11 preview HTML pages + 197 local paths valid. Five-width Chromium fixture no overflow/errors. Additional 390/1440/2560 scroll/curtain tests, 390 KnowledgePulse reveal/highlights check pass.
 - Next npm build is NOT verified (`ENOTCACHED`); actual navigation remains blocked in fixture. Details: `status.md`.
 
@@ -66,7 +69,7 @@ Created a reconstructed Next.js + static preview implementation for the user's V
 
 ## Next agent priorities
 
-1. Obtain a *mountable* original V3.3 source archive and do an actual targeted merge preserving 10 cases and all existing integrations.
+1. Obtain a _mountable_ original V3.3 source archive and do an actual targeted merge preserving 10 cases and all existing integrations.
 2. Restore real archive project content from the original version, replace placeholder pages.
 3. Install dependencies in a network-enabled environment and run Next build, route and screen tests.
 4. Check touch seam, menu focus, music cleanup and route transitions on actual browsers.

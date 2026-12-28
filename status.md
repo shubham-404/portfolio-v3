@@ -3,6 +3,7 @@
 **Build state:** Source and static preview generated. **Not production verified.** Based on mountable V3.4 source ZIP (itself a reconstructed repo); original V3.3 archive still needs comparison/merge.
 
 ## Implemented
+
 - [x] Hero pinned during scroll handoff; no accidental hero fade.
 - [x] Single fixed and aligned Menu/Close button, visible above hero reveal; readable across light/dark scenes.
 - [x] Smaller context cursor offset away from actual pointer.
@@ -14,6 +15,7 @@
 - [x] Progress, agent recovery and screenshots documented.
 
 ## Verified
+
 - [x] 8/8 Node renderer/source tests.
 - [x] `pnpm build` with Next.js 16.5.3; home and all ten project routes prerendered.
 - [x] Generated 11 HTML routes and validated 197 local references (0 missing).
@@ -23,6 +25,7 @@
 - [x] Visual inspection: desktop/mobile hero, work, skills and 3-way route cover.
 
 ## Outstanding
+
 - [ ] Real route/navigation handoff and browser history — test in normal localhost or deployed origin; Chromium environment blocks navigation.
 - [ ] Restore details of 4 archive-only projects and merge earlier V3.3 features missing from V3.4 reconstruction.
 - [ ] Real-device touch, browser compatibility, profiling and accessibility audit.
