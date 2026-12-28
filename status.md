@@ -15,6 +15,7 @@
 
 ## Verified
 - [x] 8/8 Node renderer/source tests.
+- [x] `pnpm build` with Next.js 16.5.3; home and all ten project routes prerendered.
 - [x] Generated 11 HTML routes and validated 197 local references (0 missing).
 - [x] Chromium fixture: 320, 390, 768, 1440, 1920 widths with no overflow, menu/hero interaction checks, skills message, sticky work and 0 JS page errors.
 - [x] Separate scroll/transition fixture: 390, 1440, 2560 widths; hero remains pinned after 35vh scroll, three panes cover/retract, skills bubble visible.
@@ -22,7 +23,6 @@
 - [x] Visual inspection: desktop/mobile hero, work, skills and 3-way route cover.
 
 ## Outstanding
-- [ ] Real Next.js production build — npm offline install returns ENOTCACHED; dependencies unavailable.
 - [ ] Real route/navigation handoff and browser history — test in normal localhost or deployed origin; Chromium environment blocks navigation.
 - [ ] Restore details of 4 archive-only projects and merge earlier V3.3 features missing from V3.4 reconstruction.
 - [ ] Real-device touch, browser compatibility, profiling and accessibility audit.

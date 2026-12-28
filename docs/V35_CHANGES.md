@@ -27,8 +27,9 @@ Date: 2026-12-29. Built as a targeted patch to the **mountable V3.4 source ZIP**
 
 ## Verification
 
-- `npm test`: 8/8 pass.
-- `npm run preview:build`: 10 project pages + index generated.
+- `pnpm test`: 8/8 pass.
+- `pnpm preview:build`: 10 project pages + index generated.
+- `pnpm build`: Next.js 16.5.3 production build passes; home and all ten project routes prerendered.
 - `python scripts/validate_preview.py`: 11 HTML routes, 197 local references, 0 missing.
 - Chromium in-memory static fixture: 320, 390, 768, 1440, 1920 px; no horizontal overflow or uncaught page exceptions; menu open and closed by same button; menu also visible above opened hero reveal; sticky work computed; skills control message triggered.
 - Additional fixture: at 390/1440/2560, hero stays pinned after 35vh scroll, slider message appears legibly and three curtain panes cover/uncover.
@@ -37,7 +38,6 @@ Date: 2026-12-29. Built as a targeted patch to the **mountable V3.4 source ZIP**
 
 ## Outstanding / must not claim done
 
-- `npm install --offline` -> `ENOTCACHED` (Next.js and @types not installed). Thus `npm run build` **not verified**.
 - Real navigation across origins/direct routes/history and actual page handoff **not verified** because Chromium's localhost/file URL navigation was blocked by administrator policy. CSS route-cover states were inspected in an in-memory fixture, not end-to-end routes.
 - iOS/Android touch behavior, Safari/Firefox, Lighthouse and deployment verification are outstanding.
 - The four archive case studies have title-only placeholder content from V3.4 reconstruction; restore details when original records are available.

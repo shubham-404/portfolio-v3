@@ -2,6 +2,7 @@
   "name": "shubh-under-the-surface-v35",
   "version": "3.5.0",
   "private": true,
+  "packageManager": "pnpm@12.30.1",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

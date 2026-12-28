@@ -7,21 +7,21 @@ A JSON-driven portfolio implementation with a matching static browser preview. B
 ## Run the site
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 # http://localhost:3000
 ```
 
 Run checks:
 
 ```bash
-npm test
-npm run preview:build
+pnpm test
+pnpm preview:build
 python scripts/validate_preview.py
-npm run build
+pnpm build
 ```
 
-The `npm run build` step is **not verified here** because npm dependencies could not be installed; the registry was unavailable and the local npm cache does not contain Next.js/types.
+`pnpm build` is verified with Next.js 16.5.3 and successfully prerenders the home page and all ten project routes.
 
 ## Try the static preview
 
@@ -58,6 +58,6 @@ The `preview/` folder is self-contained. Open `preview/index.html` in a normal b
 
 1. Recover and compare the original V3.3 source ZIP. Merge any missing integrations, content and animation libraries rather than overwriting them blindly.
 2. Replace the four archive stubs with their verified descriptions and links from the original V3.3 data. Verify that the six other case pages match the approved content.
-3. Run `npm install && npm run build` in a connected environment and test Next route navigation and back/forward history.
+3. Run `pnpm install && pnpm build` in a connected environment and test Next route navigation and back/forward history.
 4. Test Chrome/Safari/Firefox and actual touch devices, including email-app handoff and reduced motion.
 5. Verify `NEXT_PUBLIC_SITE_URL` against the production origin (fallback from `src/data/profile.json`), inspect Open Graph cards and robots/sitemap; see `.env.example`.
