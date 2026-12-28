@@ -1,0 +1,64 @@
+{
+  "name": "Shubham Kumar Singh",
+  "first": "Shubham",
+  "last": "Singh",
+  "monogram": "shubh.",
+  "role": "Full-stack developer",
+  "location": "Mysuru, India",
+  "timezone": "Asia/Kolkata",
+  "email": "shubh.shubhamkrsingh@gmail.com",
+  "origin": "https://shubham-404-portfolio.transparentwolf16.chatgpt.site",
+  "portrait": "/images/avatar.webp",
+  "resume": "/resume.pdf",
+  "edition": "2026",
+  "grad": "27",
+  "school": "The National Institute of Engineering, Mysuru",
+  "degree": "B.E. in Computer Science & Engineering",
+  "bio": "I’m finishing my computer science degree at the National Institute of Engineering. At Anveshan, our student research club, I’ve helped organize hackathons, bootcamps and talks.",
+  "intro": "Call me Shubh. I’m a final-year student in Mysuru. Between classes, I make things for the web and help put on events around campus.",
+  "description": "Meet Shubh, a final-year student in Mysuru. A few things he’s built, a note from campus, and a way to say hello.",
+  "tools": [
+    "Next.js",
+    "FastAPI",
+    "Python",
+    "React",
+    "MongoDB",
+    "Linux"
+  ],
+  "nav": [
+    [
+      "Work",
+      "#work"
+    ],
+    [
+      "About",
+      "#about"
+    ],
+    [
+      "Contact",
+      "#contact"
+    ]
+  ],
+  "contact": {
+    "title": "What would you",
+    "emphasis": "make easier?",
+    "invitation": "For Utsav, it was signing up for campus events. If there’s something your club or community still does the hard way, tell me about it. Maybe we can build it together."
+  },
+  "portraitSources": {
+    "width": 1536,
+    "height": 1536,
+    "small": "/images/avatar-small.webp",
+    "smallWidth": 768
+  },
+  "noteProjects": [
+    4,
+    1,
+    2
+  ],
+  "timeLabel": "IST",
+  "clockLocale": "en-GB",
+  "favicon": "/images/favicon.jpg",
+  "shareImage": "/images/preview.jpg",
+  "copyrightName": "Shubham-404",
+  "colophon": "Built with pure passion."
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Shubh \u2014 Under the Surface",
+  "short_name": "Shubh",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#151b1d",
+  "theme_color": "#151b1d",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "type": "image/x-icon",
+      "sizes": "48x48"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+[
+  {
+    "width": 320,
+    "overflow": false,
+    "menuOpen": "true",
+    "menuClosed": "false",
+    "reveal": "false",
+    "errors": []
+  },
+  {
+    "width": 390,
+    "overflow": false,
+    "menuOpen": "true",
+    "menuClosed": "false",
+    "reveal": "false",
+    "errors": []
+  },
+  {
+    "width": 768,
+    "overflow": false,
+    "menuOpen": "true",
+    "menuClosed": "false",
+    "reveal": "false",
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "overflow": false,
+    "menuOpen": "true",
+    "menuClosed": "false",
+    "reveal": "true",
+    "errors": []
+  },
+  {
+    "width": 1920,
+    "overflow": false,
+    "menuOpen": "true",
+    "menuClosed": "false",
+    "reveal": "true",
+    "errors": []
+  },
+  {
+    "case": "knowledgepulse",
+    "markedInitially": 0,
+    "engineeringOpen": "false",
+    "overflow": false,
+    "errors": []
+  }
+]

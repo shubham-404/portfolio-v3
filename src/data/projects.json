@@ -1,0 +1,196 @@
+[
+  {
+    "id": 1,
+    "title": "KnowledgePulse",
+    "description": "Multi-tenant RAG platform that ingests org documents for citation-backed answers, topic detection, and knowledge-gap analysis",
+    "image": "/images/knowledgepulse-light.png",
+    "url": "https://knowledgepulseai.vercel.app/",
+    "github": "https://github.com/shubham-404/knowledge-pulse/",
+    "techStack": [
+      "Next.js",
+      "FastAPI",
+      "RAG",
+      "ChromaDB",
+      "MongoDB"
+    ],
+    "category": "AI systems",
+    "summary": "Search across a team’s documents, see the source behind each answer, and spot questions the documents miss.",
+    "dimensions": [
+      1279,
+      691
+    ],
+    "decision": {
+      "question": "Whose documents can search see?",
+      "answer": "I scoped retrieval to the organization making the request. Filtering by tenant before returning evidence keeps each team’s answers grounded in its own documents."
+    },
+    "imageAlt": "KnowledgePulse interface",
+    "paperColor": "#dcd7ef",
+    "caseStudy": {
+      "subtitle": "Multi-tenant AI conversation intelligence",
+      "period": "September 2026",
+      "about": "A team can bring its own documents to KnowledgePulse and ask a question in plain language. Each answer links back to its source. Topic detection and knowledge-gap analysis also show which questions keep coming up and where the documents fall short.",
+      "implementation": "The Next.js app uses MongoDB and passes the organization’s request to FastAPI. The retrieval service splits documents into passages, creates sentence-transformer embeddings and searches them in ChromaDB. SQLite supports the pipeline’s confidence scoring and analytics. I deployed the frontend on Vercel and the backend on an Oracle Cloud VPS.",
+      "challenges": [
+        [
+          "A good answer needs the right passage.",
+          "Documents varied in length and structure. I tuned the chunking, embeddings and retrieval thresholds so the service could select passages that actually supported an answer."
+        ],
+        [
+          "Whose documents can search see?",
+          "I scoped queries to the requesting organization and filtered by tenant metadata during retrieval. That keeps one team’s documents out of another team’s citations."
+        ]
+      ],
+      "result": "The project reported a 40% improvement in customer satisfaction.",
+      "nextIdea": "I’d keep a small set of real questions with known source passages and replay them whenever I change the retrieval settings. That would make regressions easier to spot."
+    }
+  },
+  {
+    "id": 4,
+    "title": "Utsav (BETA)",
+    "description": "UTSAV is a modern, full-stack web application designed to provide a centralized platform for organizers and participants to engage seamlessly in events of all scales.",
+    "image": "/images/utsav.jpg",
+    "url": "https://utsav-ems.web.app/",
+    "urlMessage": "",
+    "github": "https://github.com/Team-D1-NIE-CSE/Utsava-nie-v1",
+    "techStack": [
+      "ReactJS",
+      "Firebase",
+      "TailwindCSS",
+      "RBAC"
+    ],
+    "category": "Full stack",
+    "summary": "Find a campus event, grab a place, and let the organizers keep track of who’s coming.",
+    "dimensions": [
+      1344,
+      756
+    ],
+    "decision": {
+      "question": "Two students, one last seat.",
+      "answer": "I used an atomic Firebase update for registration so simultaneous sign-ups can’t both claim the same remaining place."
+    },
+    "imageAlt": "Utsav (BETA) interface",
+    "paperColor": "#ded4a9",
+    "caseStudy": {
+      "subtitle": "Campus engagement platform",
+      "period": "October 2025 – January 2026",
+      "about": "Utsav gives students one place to discover campus events and register. Organizers use their own dashboard to manage events and keep track of who has a place.",
+      "implementation": "I used React and Tailwind CSS for the interface and Firebase for sign-in and real-time registration updates. Students and organizers can sign in with credentials or OAuth. Their permissions determine which dashboard and actions they can use.",
+      "challenges": [
+        [
+          "Two students, one last seat.",
+          "A place can disappear between opening an event and tapping Register. I used an atomic Firebase update so simultaneous registrations can’t both claim the final place."
+        ],
+        [
+          "The right dashboard, even from a bookmarked link.",
+          "I put permission checks at the route level. Opening an organizer URL directly still goes through the same role check as navigating there from the dashboard."
+        ]
+      ],
+      "result": "Utsav reported a 40% increase in adoption among campus users.",
+      "nextIdea": "I’d add an opt-in waitlist for full events, so a cancellation can give the next student a chance to register."
+    }
+  },
+  {
+    "id": 2,
+    "title": "NeuroShield",
+    "description": "NeuroShield is an AI-powered clinical decision support system designed to predict stroke risk in patients with high accuracy and explainability.",
+    "image": "/images/neuro-shield.jpg",
+    "url": "https://neuro-shield-v2.vercel.app/",
+    "github": "https://github.com/shubham-404/Neuro-Shield-v2",
+    "techStack": [
+      "React",
+      "Node.js",
+      "Express",
+      "FastAPI",
+      "Supabase",
+      "Random Forest"
+    ],
+    "category": "AI systems",
+    "summary": "An explainable stroke-risk research project with separate workflows for patients and clinicians.",
+    "dimensions": [
+      1366,
+      674
+    ],
+    "decision": {
+      "question": "Who can see a patient’s result?",
+      "answer": "I used a single login with separate patient and doctor records. The access relationship determines which patient records a doctor can open."
+    },
+    "imageAlt": "NeuroShield interface",
+    "paperColor": "#c6d8ea",
+    "caseStudy": {
+      "subtitle": "Stroke-risk prediction and patient support",
+      "period": "November 2025",
+      "about": "NeuroShield gives patients a research model’s risk score alongside a breakdown of the factors behind it. Patients can find nearby doctors and choose who can see their record. An authorized doctor can review the record, rerun a prediction or add a prescription.",
+      "implementation": "I built the interface with React and Tailwind CSS, the API with Node.js and Express, and the patient and doctor records in Supabase. A separate FastAPI service runs the prediction model. The app is deployed on Vercel and Render.",
+      "challenges": [
+        [
+          "One login, two different workflows.",
+          "I used a role field on the signed-in account and kept patient and doctor details in separate tables. The same sign-in flow can then open the appropriate workspace."
+        ],
+        [
+          "Who can see a patient’s result?",
+          "I used relational joins and nested queries to look up the authorization between the two records. A doctor can open a patient’s record only when that relationship exists."
+        ]
+      ],
+      "result": "The model evaluation reported 91% accuracy.",
+      "nextIdea": "I’d add a model evaluation page with the test-set size, false positives and false negatives. Those details would make the accuracy figure easier to interpret."
+    }
+  },
+  {
+    "id": 3,
+    "title": "Vault Book",
+    "description": "This is a ledger management app built for learning, and showcasing real-world backend practices. Features include an optional passcode encryption for sensitive records and a triple-layer data validation.",
+    "image": "/images/khatabook.jpg",
+    "url": "",
+    "github": "https://github.com/Shubham-404/Valut-Book",
+    "techStack": [
+      "ExpressJS",
+      "MongoDB",
+      "JWT"
+    ],
+    "category": "Full stack",
+    "summary": "A digital ledger with passcode-protected records and three layers of data validation.",
+    "dimensions": [
+      1307,
+      675
+    ],
+    "imageAlt": "Vault Book interface",
+    "paperColor": "#decfe3"
+  },
+  {
+    "id": 5,
+    "title": "inbuilt-js",
+    "description": "A simple NPM package of my own to help eliminate the hassle of explicitely importing the builtin modules in node.js. Not a big one, but a start!",
+    "image": null,
+    "url": "https://www.npmjs.com/package/inbuilt-js",
+    "github": "https://github.com/Shubham-404/inbuilt-js/",
+    "techStack": [
+      "NodeJS",
+      "NPM"
+    ],
+    "category": "Developer tools",
+    "summary": "A small Node.js shortcut I published to npm. It saves me typing the same imports.",
+    "paperColor": "#cee0bb"
+  },
+  {
+    "id": 6,
+    "title": "Portfolio archive",
+    "description": "This very portfolio you're viewing - showcases my journey, achievements & skills  with dynamic content and immersive animations.",
+    "image": "/images/portfolio_ss.webp",
+    "url": "",
+    "github": "",
+    "techStack": [
+      "Next.js",
+      "GSAP",
+      "Custom UI",
+      "Reactbits"
+    ],
+    "category": "Full stack",
+    "summary": "An older version of this little corner of the web, with a different take on motion and layout.",
+    "dimensions": [
+      1307,
+      576
+    ],
+    "imageAlt": "Portfolio archive interface",
+    "paperColor": "#d5d9ca"
+  }
+]
