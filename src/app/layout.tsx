@@ -13,9 +13,9 @@ export const viewport: Viewport = {
 };
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "Shubh — Under the Surface", template: "%s | Shubh" },
+  title: { default: "Shubh - Under the Surface", template: "%s | Shubh" },
   description,
-  applicationName: "Shubh — Under the Surface",
+  applicationName: "Shubh - Under the Surface",
   alternates: { canonical: "/" },
   keywords: [
     "Shubham Kumar Singh",
@@ -26,13 +26,14 @@ export const metadata: Metadata = {
     "portfolio",
     "KnowledgePulse",
     "Utsav",
+    "shubham 404"
   ],
   openGraph: {
     type: "website",
     locale: "en_IN",
     siteName: "Shubh",
     url: "/",
-    title: "Shubh — Under the Surface",
+    title: "Shubh - Under the Surface",
     description,
     images: [
       {
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shubh — Under the Surface",
+    title: "Shubh - Under the Surface",
     description,
     images: ["/og-image.png"],
   },

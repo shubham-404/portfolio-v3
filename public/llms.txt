@@ -1,4 +1,4 @@
-# Shubh — Under the Surface
+# Shubh - Under the Surface
 
 > Portfolio of Shubham Kumar Singh. Software engineering, AI and the thinking behind selected projects.
 
