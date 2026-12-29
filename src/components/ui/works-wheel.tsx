@@ -287,6 +287,15 @@ export function WorksWheel({
       )}
       {...props}
     >
+      {/* Active card title sits behind the 3D wheel at the bottom right. */}
+      <div
+        ref={titleRef}
+        className="pointer-events-none absolute right-[clamp(1.25rem,4.2vw,4.5rem)] bottom-[clamp(1.25rem,5vh,3.5rem)] z-0 max-w-[min(84vw,12ch)] text-right leading-[0.88] font-black tracking-[-0.06em] text-balance break-words opacity-0 [overflow-wrap:anywhere]"
+        style={{ fontSize: "clamp(2.75rem, 9vw, 8.5rem)" }}
+      >
+        {items[active]?.title}
+      </div>
+
       <div
         ref={stageRef}
         tabIndex={0}
@@ -294,7 +303,7 @@ export function WorksWheel({
         aria-label={label}
         aria-activedescendant={`works-wheel-${active}`}
         className={cn(
-          "focus-visible:outline-foreground absolute inset-0 outline-none focus-visible:outline-2 focus-visible:-outline-offset-4",
+          "focus-visible:outline-foreground absolute inset-0 z-10 outline-none focus-visible:outline-2 focus-visible:-outline-offset-4",
           turnRef
             ? "touch-pan-y"
             : "cursor-grab touch-pan-x active:cursor-grabbing",
@@ -381,26 +390,17 @@ export function WorksWheel({
         </div>
       </div>
 
-      {/* Ring title and front-card title trade places across the transition.
-          Type is sized off the measured stage, not vh, so the wheel keeps its
-          proportions inside a card as well as at full bleed. */}
+      {/* Ring title sits at center while the wheel is closed. */}
       <div
         ref={labelRef}
-        className="pointer-events-none absolute inset-0 grid place-items-center tracking-tight"
+        className="pointer-events-none absolute inset-0 z-20 grid place-items-center tracking-tight"
         style={{ fontSize: metrics.title }}
       >
         {label}
       </div>
-      <div
-        ref={titleRef}
-        className="pointer-events-none absolute top-1/2 left-[8%] -translate-y-1/2 tracking-tight opacity-0"
-        style={{ fontSize: metrics.title }}
-      >
-        {items[active]?.title}
-      </div>
 
       <ol
-        className="text-muted-foreground absolute top-[7.5%] right-[2.5%] text-right leading-[1.75]"
+        className="text-muted-foreground absolute top-[7.5%] right-[2.5%] z-20 text-right leading-[1.75]"
         style={{ fontSize: metrics.index }}
       >
         {items.map((item, i) => (
