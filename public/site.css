@@ -461,8 +461,72 @@
   right: clamp(-90px, -3vw, 12px);
   pointer-events: none;
   transform: translate3d(var(--portrait-x, 0px), var(--portrait-y, 0px), 0);
-  will-change: transform;
+  animation: portrait-float 5.5s ease-in-out infinite;
+  will-change: transform, translate;
   filter: drop-shadow(0 0 40px #10151635);
+}
+@keyframes portrait-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -18px;
+  }
+}
+.hero-scroll-tip {
+  position: absolute;
+  z-index: 12;
+  left: 50%;
+  bottom: clamp(72px, 10vh, 104px);
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(21, 27, 29, 0.78);
+  border: 1px solid rgba(240, 241, 236, 0.22);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  animation: scroll-tip-float 2.4s ease-in-out infinite;
+  transition:
+    opacity 0.25s,
+    background 0.2s,
+    color 0.2s;
+}
+.hero-scroll-tip i {
+  font-style: normal;
+  color: var(--lime);
+  font-size: 14px;
+  line-height: 1;
+}
+.hero-scroll-tip:hover {
+  background: var(--lime);
+  color: var(--ink);
+  border-color: var(--lime);
+}
+.hero-scroll-tip:hover i {
+  color: var(--ink);
+}
+.hero[data-revealed="true"] .hero-scroll-tip {
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes scroll-tip-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 7px;
+  }
 }
 .hero-identity {
   position: absolute;
@@ -1581,6 +1645,11 @@ html.has-js .hero-is-in .hero-identity {
   .hero-identity strong {
     font-size: 12px;
   }
+  .hero-scroll-tip {
+    bottom: 66px;
+    padding: 8px 14px;
+    font-size: 11px;
+  }
   .hero-next {
     right: 15%;
     bottom: 13%;
@@ -1837,6 +1906,12 @@ html.has-js .hero-is-in .hero-identity {
   }
   .portrait {
     transform: none !important;
+    translate: none !important;
+    animation: none !important;
+  }
+  .hero-scroll-tip {
+    translate: none !important;
+    animation: none !important;
   }
 }
 html.motion-off {

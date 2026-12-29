@@ -204,7 +204,7 @@ export function WorksWheel({
 
       for (let i = 0; i < count; i++) {
         const d = i - pos;
-        const drumDeg = d * STEP;
+        const drumDeg = -d * STEP;
         const card = cardRefs.current[i];
         if (card) {
           card.style.transform = place(
@@ -290,10 +290,29 @@ export function WorksWheel({
       {/* Active card title sits behind the 3D wheel at the bottom right. */}
       <div
         ref={titleRef}
-        className="pointer-events-none absolute right-[clamp(1.25rem,4.2vw,4.5rem)] bottom-[clamp(1.25rem,5vh,3.5rem)] z-0 max-w-[min(84vw,12ch)] text-right leading-[0.88] font-black tracking-[-0.06em] text-balance break-words opacity-0 [overflow-wrap:anywhere]"
+        className="pointer-events-none absolute right-[clamp(1.25rem,4.2vw,4.5rem)] bottom-[clamp(1.25rem,5vh,3.5rem)] z-0 grid max-w-[min(84vw,12ch)] place-items-end text-right leading-[0.88] font-black tracking-[-0.06em] text-balance break-words opacity-0 [overflow-wrap:anywhere]"
         style={{ fontSize: "clamp(2.75rem, 9vw, 8.5rem)" }}
       >
-        {items[active]?.title}
+        {items.map((item, i) => {
+          const isActive = i === active;
+          const isPast = i < active;
+          return (
+            <span
+              key={item.title}
+              aria-hidden={!isActive}
+              className={cn(
+                "col-start-1 row-start-1 transition-[opacity,transform,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:translate-y-0 motion-reduce:blur-none motion-reduce:transition-none",
+                isActive
+                  ? "translate-y-0 opacity-100 blur-0"
+                  : isPast
+                    ? "-translate-y-6 opacity-0 blur-[2px]"
+                    : "translate-y-6 opacity-0 blur-[2px]",
+              )}
+            >
+              {item.title}
+            </span>
+          );
+        })}
       </div>
 
       <div
