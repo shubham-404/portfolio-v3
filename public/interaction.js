@@ -502,10 +502,10 @@
   addEventListener("pagehide", stopMusic);
   // Expand only content that earns its space.
 
-  // Deliberately playful skill tracks: these are not proficiency scores.
+  // Skill tracks reflect levels from profile.json while keeping a playful spring-back interaction.
   $$(".skill-play").forEach((track) => {
     const knob = $(".skill-knob", track),
-      bubble = $(".skill-bubble", track);
+      wrap = $(".skill-track-wrap", track) || track;
     if (!knob) return;
     let startX = 0,
       active = false,
@@ -513,7 +513,7 @@
     const reveal = (x) => {
       clearTimeout(hideTimer);
       track.classList.add("skill-surprised");
-      const r = track.getBoundingClientRect();
+      const r = wrap.getBoundingClientRect();
       track.style.setProperty(
         "--impact-x",
         clamp(x - r.left, 26, r.width - 26) + "px",
@@ -524,10 +524,15 @@
       );
     };
     const move = (x) => {
-      const r = track.getBoundingClientRect();
+      const r = wrap.getBoundingClientRect();
+      const level = Number(track.dataset.level);
+      const pct = Number.isFinite(level) ? level * 10 : 36;
+      const basePx = (pct / 100) * r.width;
+      const minSlide = -Math.max(16, Math.min(48, basePx));
+      const maxSlide = Math.max(12, Math.min(48, r.width - basePx));
       track.style.setProperty(
         "--skill-slide",
-        clamp(x - startX, -16, Math.min(100, r.width * 0.2)) + "px",
+        clamp(x - startX, minSlide, maxSlide) + "px",
       );
       reveal(x);
     };

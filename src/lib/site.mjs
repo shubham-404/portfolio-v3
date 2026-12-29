@@ -11,9 +11,8 @@ const pic = [
   null,
   null,
 ];
-const projects = [...raw, ...archive].map((p, i) => ({
-  ...p,
-  slug:
+const projects = [...raw, ...archive].map((p, i) => {
+  const slug =
     p.title === "Utsav (BETA)"
       ? "utsav"
       : p.title === "Portfolio archive"
@@ -21,21 +20,26 @@ const projects = [...raw, ...archive].map((p, i) => ({
         : p.title
             .toLowerCase()
             .replace(/[^a-z0-9]+/g, "-")
-            .replace(/-$/, ""),
-  art: pic[i],
-  color: [
-    "#d6e2f3",
-    "#dfc7a2",
-    "#d3dfe0",
-    "#dec5ca",
-    "#d0dbbe",
-    "#d4cad5",
-    "#e1dadd",
-    "#d7dce0",
-    "#dbcfcb",
-    "#d5e1d2",
-  ][i],
-}));
+            .replace(/-$/, "");
+  return {
+    ...p,
+    slug,
+    art: pic[i],
+    wheelArt: pic[i] ?? `covers/${slug}.svg`,
+    color: [
+      "#d6e2f3",
+      "#dfc7a2",
+      "#d3dfe0",
+      "#dec5ca",
+      "#d0dbbe",
+      "#d4cad5",
+      "#e1dadd",
+      "#d7dce0",
+      "#dbcfcb",
+      "#d5e1d2",
+    ][i],
+  };
+});
 const safe = (s) =>
   String(s ?? "").replace(
     /[&<>"']/g,
@@ -94,19 +98,26 @@ function hero(c) {
       "",
     )}</span><span class="name-dot" aria-hidden="true">.</span></div><img class="portrait" id="portrait" src="${c.asset("images/portrait.webp")}" alt="Portrait illustration of Shubham Kumar Singh" fetchpriority="high" draggable="false"><div class="hero-identity" data-entrance><strong>${safe(profile.name)}</strong><span>Engineer, curious about how things work.</span></div><a class="hero-next" href="#work" aria-label="Explore projects">↓</a></div><button class="seam-handle magnetic" id="heroSeam" type="button" aria-label="Drag or click to reveal more" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12" role="slider" tabindex="0"><span>↔</span></button><div class="seam-caption">Pull to look closer</div></section>`;
 }
+function workThreshold() {
+  return `<p>Selected work and experiments</p><h2>Less talk.<br><em>More making.</em></h2><div class="work-oddity"><button class="bloom-button magnetic" type="button" aria-label="Spin the flower" data-cursor="Spin">${flower("bloom")}</button><a href="#work-gallery">Keep scrolling <span>↓</span></a></div>`;
+}
 function work(c) {
-  return `<section class="work scene" id="work"><div class="work-threshold" data-inview><p>Selected work and experiments</p><h2>Less talk.<br><em>More making.</em></h2><div class="work-oddity"><button class="bloom-button magnetic" type="button" aria-label="Spin the flower" data-cursor="Spin">${flower("bloom")}</button><a href="#work-gallery">Keep scrolling <span>↓</span></a></div></div><div class="work-gallery" id="work-gallery" aria-label="All projects">${projects.map((p, i) => projectTile(p, i, c)).join("")}</div></section>`;
+  return `<section class="work scene" id="work"><div class="work-threshold" data-inview>${workThreshold()}</div><div class="work-gallery" id="work-gallery" aria-label="All projects">${projects.map((p, i) => projectTile(p, i, c)).join("")}</div></section>`;
 }
 function skills(c) {
-  const tools = [
-    ["Next.js", "knowledgepulse"],
-    ["React", "neuroshield"],
-    ["Python", "knowledgepulse"],
-    ["FastAPI", "knowledgepulse"],
-    ["MongoDB", "vault-book"],
-    ["Linux", "knowledgepulse"],
-  ];
-  return `<section class="skills scene" id="skills" aria-labelledby="skillsHeading"><div class="skills-heading" data-inview><span>Things I work with</span><h2 id="skillsHeading">Tools for the <em>curious.</em></h2><p>Looks like a slider. There’s only one way to find out.</p></div><div class="skill-rack">${tools.map(([name, slug], i) => `<div class="skill-row" data-inview style="--skill-i:${i}"><a href="${c.page(slug)}" class="skill-title" aria-label="See ${safe(name)} in a project">${safe(name)} <span aria-hidden="true">↗</span></a><div class="skill-play" data-skill="${safe(name)}"><span class="skill-track" aria-hidden="true"><span class="skill-track-line"></span></span><button class="skill-knob" type="button" aria-label="Try dragging ${safe(name)} — an interactive surprise" data-cursor="Slide" aria-describedby="skillsHint"><span aria-hidden="true">↔</span></button><span class="skill-bubble" role="status" aria-live="polite">That’s not how it works.</span></div></div>`).join("")}</div><p class="skills-hint" id="skillsHint">Click a skill to see where I used it.</p></section>`;
+  const defaultSlug = projects[0]?.slug || "knowledgepulse";
+  const rawSkills = Array.isArray(profile.skills)
+    ? profile.skills
+    : (profile.tools || []).map((t) =>
+        typeof t === "string" ? { name: t, level: 7, slug: defaultSlug } : t,
+      );
+  const items = rawSkills.map((item) => {
+    const name = item?.name ?? String(item);
+    const level = Math.max(0, Math.min(10, Number(item?.level ?? 5)));
+    const slug = item?.slug || defaultSlug;
+    return { name, level, percent: level * 10, slug };
+  });
+  return `<section class="skills scene" id="skills" aria-labelledby="skillsHeading"><div class="skills-heading" data-inview><span>Things I work with</span><h2 id="skillsHeading">Tools for the <em>curious.</em></h2><p>Looks like a slider. There’s only one way to find out.</p></div><div class="skill-rack">${items.map(({ name, level, percent, slug }, i) => `<div class="skill-row" data-inview style="--skill-i:${i}"><a href="${c.page(slug)}" class="skill-title" aria-label="See ${safe(name)} in a project">${safe(name)} <span aria-hidden="true">↗</span></a><div class="skill-play" data-skill="${safe(name)}" data-level="${level}" style="--skill-level:${percent}%"><div class="skill-track-wrap"><span class="skill-track" aria-hidden="true"><span class="skill-track-line"></span></span><button class="skill-knob" type="button" role="slider" aria-label="${safe(name)} skill level ${level} out of 10" aria-valuemin="0" aria-valuemax="10" aria-valuenow="${level}" aria-valuetext="${level} out of 10" data-cursor="Slide" aria-describedby="skillsHint"><span aria-hidden="true">↔</span></button><span class="skill-bubble" role="status" aria-live="polite">That’s not how it works.</span></div><span class="skill-level" aria-hidden="true">${level}/10</span></div></div>`).join("")}</div><p class="skills-hint" id="skillsHint">Click a skill to see where I used it.</p></section>`;
 }
 function about(c) {
   return `<section class="about scene" id="about"><div class="about-marquee" aria-hidden="true"><div>CURIOUS BY DEFAULT&nbsp; · &nbsp;CURIOUS BY DEFAULT&nbsp; · &nbsp;</div></div><div class="about-grid"><div class="about-image-zone" data-inview data-parallax="0.08"><div class="about-photo"><img src="${c.asset("images/portrait.webp")}" loading="lazy" alt="Shubham illustrated portrait"></div><button type="button" class="orbit-seal magnetic" data-cursor="Turn" aria-label="Turn the orbiting emblem"><span>still figuring it out ↗</span></button></div><div class="about-copy" data-inview><h2>I like finding the <i>interesting bit.</i></h2><p>I'm studying Computer Science at the National Institute of Engineering, Mysuru. Between classes, I build software and help organize things at Anveshan.</p><div class="about-reveal"><button type="button" class="about-flip" aria-expanded="false" aria-controls="about-flip-panel">One more thing <span>↗</span></button><div class="about-flip-panel" id="about-flip-panel" hidden>Most projects start with a question. The fun part is finding out what the first answer missed.</div></div><a class="text-link" href="${c.asset("resume.pdf")}" target="_blank" rel="noopener">The official version ↗</a></div></div></section>`;
@@ -127,6 +138,35 @@ function contact(c) {
     .join(
       "",
     )}</span></div><div class="footer-base"><span>© ${new Date().getFullYear()} Shubham Kumar Singh</span><a href="#hero">Back to the top ↑</a></div></footer></section>`;
+}
+export function renderHeader(o = {}) {
+  return header(ctx(o));
+}
+export function renderHero(o = {}) {
+  return hero(ctx(o));
+}
+export function renderWorkThreshold() {
+  return workThreshold();
+}
+export function renderSkills(o = {}) {
+  return skills(ctx(o));
+}
+export function renderAbout(o = {}) {
+  return about(ctx(o));
+}
+export function renderContact(o = {}) {
+  return contact(ctx(o));
+}
+export function renderExtras() {
+  return extras();
+}
+export function workWheelItems(o = {}) {
+  const c = ctx(o);
+  return projects.map((p) => ({
+    title: p.title.replace(" (BETA)", ""),
+    image: c.asset(`images/${p.wheelArt}`),
+    href: c.page(p.slug),
+  }));
 }
 export function renderHome(o = {}) {
   const c = ctx(o);

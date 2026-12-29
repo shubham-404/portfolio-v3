@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+}
+
+:root {
+  --background: #e8ede7;
+  --foreground: #151b1d;
+  --muted: #d9e1d7;
+  --muted-foreground: rgba(21, 27, 29, 0.62);
+}

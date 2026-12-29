@@ -1,5 +1,34 @@
-// Content is intentionally server-rendered from the same JSON-driven renderer used by the static preview.
-import { renderHome } from "../lib/site.mjs";
+// Content is server-rendered from the JSON-driven renderer, with WorkSection combining the pinned threshold and WorksWheel.
+import { WorkSection } from "@/components/work-section";
+import {
+  renderAbout,
+  renderContact,
+  renderExtras,
+  renderHeader,
+  renderHero,
+  renderSkills,
+  renderWorkThreshold,
+  workWheelItems,
+} from "../lib/site.mjs";
+
 export default function Home() {
-  return <div dangerouslySetInnerHTML={{ __html: renderHome() }} />;
+  const items = workWheelItems();
+  return (
+    <>
+      <div dangerouslySetInnerHTML={{ __html: renderHeader() }} />
+      <main id="main">
+        <div
+          className="hero-stage"
+          dangerouslySetInnerHTML={{ __html: renderHero() }}
+        />
+        <WorkSection items={items} thresholdHtml={renderWorkThreshold()} />
+        <div
+          dangerouslySetInnerHTML={{
+            __html: `${renderSkills()}${renderAbout()}${renderContact()}`,
+          }}
+        />
+      </main>
+      <div dangerouslySetInnerHTML={{ __html: renderExtras() }} />
+    </>
+  );
 }

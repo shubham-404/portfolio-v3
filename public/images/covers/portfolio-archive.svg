@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 600" width="870" height="600">
+  <rect width="870" height="600" fill="#d4cad5"/>
+  <path d="M0 440 Q260 320 520 430 T870 360 L870 600 L0 600 Z" fill="#151b1d" fill-opacity="0.07"/>
+  <rect x="64" y="64" width="742" height="472" rx="18" fill="none" stroke="#151b1d" stroke-opacity="0.18" stroke-width="2"/>
+  <text x="96" y="128" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#151b1d" fill-opacity="0.65" letter-spacing="2">FULL STACK</text>
+  <text x="96" y="305" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="900" fill="#151b1d" letter-spacing="-3">Portfolio</text>
+  <text x="96" y="382" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="900" fill="#b52658" letter-spacing="-3">Archive</text>
+  <circle cx="742" cy="466" r="24" fill="#151b1d"/>
+</svg>

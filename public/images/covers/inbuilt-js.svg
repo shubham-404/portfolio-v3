@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 600" width="870" height="600">
+  <rect width="870" height="600" fill="#d0dbbe"/>
+  <circle cx="690" cy="140" r="180" fill="#151b1d" fill-opacity="0.06"/>
+  <circle cx="160" cy="520" r="140" fill="#b52658" fill-opacity="0.1"/>
+  <rect x="64" y="64" width="742" height="472" rx="18" fill="none" stroke="#151b1d" stroke-opacity="0.18" stroke-width="2"/>
+  <text x="96" y="128" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#151b1d" fill-opacity="0.65" letter-spacing="2">DEVELOPER TOOLS</text>
+  <text x="96" y="320" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="900" fill="#151b1d" letter-spacing="-3">inbuilt-js</text>
+  <text x="96" y="376" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="600" fill="#151b1d" fill-opacity="0.72">Node.js builtin module shortcut on npm</text>
+  <circle cx="742" cy="466" r="24" fill="#c8f56b" stroke="#151b1d" stroke-width="2"/>
+</svg>

@@ -1,25 +1,45 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
-import { renderHome, renderDetail, projects, slugs } from "../src/lib/site.mjs";
+import {
+  renderHome,
+  projects,
+  slugs,
+  profile,
+  workWheelItems,
+} from "../src/lib/site.mjs";
 const root = new URL("../", import.meta.url);
 const read = (s) => readFileSync(new URL(s, root), "utf8");
-test("All ten projects displayed directly in pinned work gallery", () => {
+test("All ten projects exposed to WorksWheel and pinned work threshold", () => {
   const html = renderHome();
-  assert.equal(
-    (html.match(/class="work-tile"/g) || []).length,
-    projects.length,
-  );
   assert.match(html, /class="work-threshold"/);
   assert.doesNotMatch(html, /more-work-trigger/);
   assert.equal(projects.length, 10);
+  const wheelItems = workWheelItems();
+  assert.equal(wheelItems.length, 10);
+  for (const item of wheelItems) {
+    assert.ok(item.title);
+    assert.ok(item.image.startsWith("/images/"));
+    assert.ok(item.href.startsWith("/work/"));
+    assert.ok(existsSync(new URL("public" + item.image, root)), item.image);
+  }
 });
-test("Skills interactions are keyboard accessible and data-linked", () => {
+test("Skills interactions read level out of 10 from profile.json and stay keyboard accessible", () => {
   const html = renderHome();
-  assert.equal((html.match(/class="skill-knob"/g) || []).length, 6);
+  assert.equal(
+    (html.match(/class="skill-knob"/g) || []).length,
+    profile.skills.length,
+  );
   assert.match(html, /That’s not how it works/);
   assert.match(html, /aria-describedby="skillsHint"/);
   assert.match(html, /href="\/work\/knowledgepulse"/);
+  for (const s of profile.skills) {
+    assert.ok(
+      html.includes(`--skill-level:${s.level * 10}%`),
+      `${s.name} level percentage`,
+    );
+    assert.ok(html.includes(`${s.level}/10`), `${s.name} level readout`);
+  }
 });
 test("Three directional entry and route curtains", () => {
   const html = renderHome();

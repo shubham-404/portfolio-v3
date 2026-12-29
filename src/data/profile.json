@@ -18,6 +18,14 @@
   "intro": "Call me Shubh. I’m a final-year student in Mysuru. Between classes, I make things for the web and help put on events around campus.",
   "description": "Meet Shubh, a final-year student in Mysuru. A few things he’s built, a note from campus, and a way to say hello.",
   "tools": ["Next.js", "FastAPI", "Python", "React", "MongoDB", "Linux"],
+  "skills": [
+    { "name": "Next.js", "level": 9, "slug": "knowledgepulse" },
+    { "name": "React", "level": 9, "slug": "neuroshield" },
+    { "name": "Python", "level": 8, "slug": "knowledgepulse" },
+    { "name": "FastAPI", "level": 8, "slug": "knowledgepulse" },
+    { "name": "MongoDB", "level": 7, "slug": "vault-book" },
+    { "name": "Linux", "level": 7, "slug": "knowledgepulse" }
+  ],
   "nav": [
     ["Work", "#work"],
     ["About", "#about"],

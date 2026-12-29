@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import profile from "../data/profile.json";
 import social from "../data/social.json";
+import "./tailwind.css";
 import "./globals.css";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || profile.origin;
 const description =
