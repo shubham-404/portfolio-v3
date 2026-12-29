@@ -2743,3 +2743,179 @@ html.motion-off .skill-bubble {
   transition-duration: 0.73s;
   transition-delay: 0.1s;
 }
+
+/* Collapsing cards accordion inside hero under-layer */
+.hero-under .under-wall.under-wall-accordion {
+  display: block;
+  top: 40%;
+  height: clamp(250px, 40vh, 390px);
+  max-width: none;
+}
+.cc-cards {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+}
+.cc-card {
+  position: relative;
+  flex: 0.7;
+  min-width: 56px;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: flex 0.75s cubic-bezier(0.2, 1, 0.3, 1);
+  will-change: flex;
+  background: #1a1a1c;
+}
+.cc-card.active {
+  flex: 2.6;
+}
+.cc-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.04);
+  transition:
+    transform 0.9s cubic-bezier(0.2, 1, 0.3, 1),
+    filter 0.75s cubic-bezier(0.2, 1, 0.3, 1);
+  filter: grayscale(30%) brightness(0.75);
+}
+.cc-card.active .cc-img {
+  transform: scale(1);
+  filter: grayscale(0%) brightness(0.92);
+}
+.cc-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.72) 0%,
+    rgba(0, 0, 0, 0.28) 35%,
+    rgba(0, 0, 0, 0.1) 60%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+  pointer-events: none;
+}
+.cc-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+}
+.cc-idx {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 500;
+}
+.cc-meta {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cc-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.35s ease 0.15s,
+    transform 0.5s cubic-bezier(0.2, 1, 0.3, 1) 0.15s;
+}
+.cc-card.active .cc-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+.cc-v-title {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+  transition: opacity 0.3s ease;
+  z-index: 2;
+  white-space: nowrap;
+}
+.cc-card.active .cc-v-title {
+  opacity: 0;
+}
+.cc-cta {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.35s ease 0.2s,
+    transform 0.5s cubic-bezier(0.2, 1, 0.3, 1) 0.2s;
+}
+.cc-card.active .cc-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+.cc-cta svg {
+  width: 12px;
+  height: 12px;
+}
+@media (max-width: 900px) {
+  .cc-title {
+    font-size: 17px;
+  }
+}
+@media (max-width: 650px) {
+  .hero-under .under-wall.under-wall-accordion {
+    top: 33%;
+    height: clamp(300px, 48vh, 420px);
+  }
+  .cc-cards {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .cc-card {
+    flex: 0.8;
+    min-width: 0;
+    min-height: 0;
+  }
+  .cc-card.active {
+    flex: 3;
+  }
+  .cc-v-title {
+    writing-mode: horizontal-tb;
+    transform: none;
+    left: 14px;
+    bottom: 12px;
+  }
+  .cc-content {
+    padding: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc-card,
+  .cc-img,
+  .cc-title,
+  .cc-cta,
+  .cc-v-title {
+    transition-duration: 0.15s !important;
+  }
+}

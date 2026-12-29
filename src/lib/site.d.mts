@@ -1,4 +1,5 @@
 import type { WorksWheelItem } from "@/components/ui/works-wheel";
+import type { CollapsingCard } from "@/components/ui/collapsing-cards";
 
 export const projects: Array<{
   slug: string;
@@ -11,6 +12,17 @@ export function renderHeader(o?: {
   staticMode?: boolean;
   detail?: boolean;
 }): string;
+export function renderHeroUnderHeader(): string;
+export function renderHeroUnderBottom(): string;
+export function renderHeroFront(o?: {
+  staticMode?: boolean;
+  detail?: boolean;
+}): string;
+export function renderHeroSeam(): string;
+export function topFiveCards(o?: {
+  staticMode?: boolean;
+  detail?: boolean;
+}): CollapsingCard[];
 export function renderHero(o?: {
   staticMode?: boolean;
   detail?: boolean;

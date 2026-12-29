@@ -79,16 +79,14 @@ function flower(name = "flower") {
 function projectTile(p, i, c) {
   return `<article class="work-tile" data-inview data-parallax="${i % 2 ? "0.09" : "-0.09"}" style="--project-ink:${p.color};--tile-order:${i}"><a class="tile-image magnetic" data-cursor="View" href="${c.page(p.slug)}" aria-label="Read about ${safe(p.title)}"><div class="tile-image-inner">${p.art ? `<img loading="lazy" src="${c.asset("images/" + p.art)}" alt="${safe(p.imageAlt ?? p.title + " project")}">` : `<span class="no-image">${safe(p.title)}</span>`}</div><span class="tile-open" aria-hidden="true">↗</span></a><div class="tile-details"><a href="${c.page(p.slug)}" class="tile-title">${safe(p.title.replace(" (BETA)", ""))}</a><span>${safe(p.summary ?? p.category)}</span></div></article>`;
 }
-function hero(c) {
-  return `<section class="hero scene" id="hero" aria-label="Introduction"><div class="hero-under" id="heroUnder"><div class="under-header" data-inview><span>Behind the obvious.</span><h2>There’s a little more underneath.</h2></div><div class="under-wall" aria-label="Explore projects from the reveal">${projects
-    .slice(0, 4)
-    .map(
-      (p, i) =>
-        `<a class="under-tile" href="${c.page(p.slug)}" style="--u:${i}" data-cursor="Open"><span class="under-n">0${i + 1}</span><strong>${safe(p.title)}</strong><span aria-hidden="true">↗</span></a>`,
-    )
-    .join(
-      "",
-    )}</div><div class="under-bottom">${flower("under-flower")}<span>Choose something. Follow the question.</span></div></div><div class="hero-front" id="heroFront"><div class="hero-small" data-entrance>Software engineering <span>·</span> Artificial intelligence</div><div class="hero-name" aria-label="SHUBH"><span class="hero-word">${"SHUBH"
+function heroUnderHeader() {
+  return `<span>Behind the obvious.</span><h2>There’s a little more underneath.</h2>`;
+}
+function heroUnderBottom() {
+  return `${flower("under-flower")}<span>Choose something. Follow the question.</span>`;
+}
+function heroFront(c) {
+  return `<div class="hero-small" data-entrance>Software engineering <span>·</span> Artificial intelligence</div><div class="hero-name" aria-label="SHUBH"><span class="hero-word">${"SHUBH"
     .split("")
     .map(
       (ch, i) =>
@@ -96,7 +94,21 @@ function hero(c) {
     )
     .join(
       "",
-    )}</span><span class="name-dot" aria-hidden="true">.</span></div><img class="portrait" id="portrait" src="${c.asset("images/portrait.webp")}" alt="Portrait illustration of Shubham Kumar Singh" fetchpriority="high" draggable="false"><div class="hero-identity" data-entrance><strong>${safe(profile.name)}</strong><span>Engineer, curious about how things work.</span></div><a class="hero-scroll-tip" href="#work" aria-label="Scroll down to explore projects"><span>Scroll to explore</span><i aria-hidden="true">↓</i></a><a class="hero-next" href="#work" aria-label="Explore projects">↓</a></div><button class="seam-handle magnetic" id="heroSeam" type="button" aria-label="Drag or click to reveal more" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12" role="slider" tabindex="0"><span>↔</span></button><div class="seam-caption">Pull to look closer</div></section>`;
+    )}</span><span class="name-dot" aria-hidden="true">.</span></div><img class="portrait" id="portrait" src="${c.asset("images/portrait.webp")}" alt="Portrait illustration of Shubham Kumar Singh" fetchpriority="high" draggable="false"><div class="hero-identity" data-entrance><strong>${safe(profile.name)}</strong><span>Engineer, curious about how things work.</span></div><a class="hero-scroll-tip" href="#work" aria-label="Scroll down to explore projects"><span>Scroll to explore</span><i aria-hidden="true">↓</i></a><a class="hero-next" href="#work" aria-label="Explore projects">↓</a>`;
+}
+function heroSeam() {
+  return `<button class="seam-handle magnetic" id="heroSeam" type="button" aria-label="Drag or click to reveal more" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12" role="slider" tabindex="0"><span>↔</span></button><div class="seam-caption">Pull to look closer</div>`;
+}
+function hero(c) {
+  return `<section class="hero scene" id="hero" aria-label="Introduction"><div class="hero-under" id="heroUnder"><div class="under-header" data-inview>${heroUnderHeader()}</div><div class="under-wall" aria-label="Explore projects from the reveal">${projects
+    .slice(0, 5)
+    .map(
+      (p, i) =>
+        `<a class="under-tile" href="${c.page(p.slug)}" style="--u:${i}" data-cursor="Open"><span class="under-n">0${i + 1}</span><strong>${safe(p.title)}</strong><span aria-hidden="true">↗</span></a>`,
+    )
+    .join(
+      "",
+    )}</div><div class="under-bottom">${heroUnderBottom()}</div></div><div class="hero-front" id="heroFront">${heroFront(c)}</div>${heroSeam()}</section>`;
 }
 function workThreshold() {
   return `<p>Selected work and experiments</p><h2>Less talk.<br><em>More making.</em></h2><div class="work-oddity"><button class="bloom-button magnetic" type="button" aria-label="Spin the flower" data-cursor="Spin">${flower("bloom")}</button><a href="#work-gallery">Keep scrolling <span>↓</span></a></div>`;
@@ -141,6 +153,31 @@ function contact(c) {
 }
 export function renderHeader(o = {}) {
   return header(ctx(o));
+}
+export function renderHeroUnderHeader() {
+  return heroUnderHeader();
+}
+export function renderHeroUnderBottom() {
+  return heroUnderBottom();
+}
+export function renderHeroFront(o = {}) {
+  return heroFront(ctx(o));
+}
+export function renderHeroSeam() {
+  return heroSeam();
+}
+export function topFiveCards(o = {}) {
+  const c = ctx(o);
+  return projects.slice(0, 5).map((p, i) => {
+    const name = p.title.replace(" (BETA)", "");
+    return {
+      idx: i + 1,
+      wordmark: name,
+      title: name,
+      img: c.asset(`images/${p.wheelArt}`),
+      href: c.page(p.slug),
+    };
+  });
 }
 export function renderHero(o = {}) {
   return hero(ctx(o));
