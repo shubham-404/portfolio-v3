@@ -45,8 +45,8 @@ export interface WorksWheelProps extends Omit<
    swinging on a huge drum. The three that matter are tuned together: STEP
    against DRUM sets how hard the neighbours rotate away, and DRUM against LENS
    decides whether they land inside the frame or run off it. */
-const CARD_H = 0.38; // front card height, of the stage
-const CARD_MAX_W = 0.34; // ... but never wider than this much of the stage
+const CARD_H = 0.48; // front card height, of the stage
+const CARD_MAX_W = 0.5; // ... but never wider than this much of the stage on desktop
 const CARD_RATIO = 1.45; // card width / height
 const STEP = 40; // degrees between cards on the drum
 const DRUM = 2.22; // drum radius, in card heights - and everything below likewise
@@ -153,7 +153,8 @@ export function WorksWheel({
 
   const metrics = React.useMemo(() => {
     const { w, h } = stage;
-    const cardW = Math.min(h * CARD_H * CARD_RATIO, w * CARD_MAX_W);
+    const maxW = w < 640 ? 0.78 : w < 1024 ? 0.62 : CARD_MAX_W;
+    const cardW = Math.min(h * CARD_H * CARD_RATIO, w * maxW);
     const cardH = cardW / CARD_RATIO;
     const drumR = cardH * DRUM;
     const ringR = cardH * RING_R;
@@ -170,8 +171,8 @@ export function WorksWheel({
       drumR,
       bow: cardH * BOW,
       depth: cardH * LENS,
-      title: cardH * TITLE,
-      index: cardH * INDEX,
+      title: clamp(cardH * TITLE, 18, 84),
+      index: clamp(cardH * INDEX, 11, 18),
     };
   }, [stage, count]);
 
