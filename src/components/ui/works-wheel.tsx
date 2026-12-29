@@ -294,8 +294,10 @@ export function WorksWheel({
         aria-label={label}
         aria-activedescendant={`works-wheel-${active}`}
         className={cn(
-          "focus-visible:outline-foreground absolute inset-0 touch-pan-x outline-none focus-visible:outline-2 focus-visible:-outline-offset-4",
-          !turnRef && "cursor-grab active:cursor-grabbing",
+          "focus-visible:outline-foreground absolute inset-0 outline-none focus-visible:outline-2 focus-visible:-outline-offset-4",
+          turnRef
+            ? "touch-pan-y"
+            : "cursor-grab touch-pan-x active:cursor-grabbing",
         )}
         style={{ perspective: `${metrics.depth}px` }}
         onPointerDown={(event) => {
